@@ -2,6 +2,18 @@
 
 The server gives its version in `serverInfo.version` when an agent connects. We only add within a major version; a change that would break a working client comes with a new one.
 
+## 1.109.1 · 8 December 2026
+
+- Tool parameter schemas no longer emit a lookahead regex pattern on entry arguments, so MCP clients that validate JSON Schema with RE2 (such as Go-based clients) can connect cleanly. No tool’s name, accepted arguments or server-side validation changed.
+
+## 1.109.0 · 6 December 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
+## 1.108.0 · 27 November 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
 ## 1.107.0 · 26 November 2026
 
 - Changes to tools for site staff; nothing changes for public or registered keys.

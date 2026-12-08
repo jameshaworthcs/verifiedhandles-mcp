@@ -11,7 +11,6 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "pattern": "^(?!\\.{1,2}$)",
             "description": "VHID, short name or QID."
           },
           "include_platforms": {
@@ -649,6 +648,58 @@
                       "description": "One account or identifier of an entry, in the order the entry page shows them. A Wikidata item linked to the entry comes last, as platform `wikidata`."
                     }
                   },
+                  "description_mentions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "start": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991,
+                          "description": "Where the mention starts in `description`, in UTF-16 code units (a JavaScript string offset, entities and tags counted as written)."
+                        },
+                        "end": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991,
+                          "description": "Where it ends in `description`, exclusive, in the same units: `description.slice(start, end)` is `text`."
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "The mention as written in `description` (`@` and casing kept)."
+                        },
+                        "platform": {
+                          "type": "string",
+                          "description": "The handle’s platform id, as its `handles[].platform`."
+                        },
+                        "value": {
+                          "type": "string",
+                          "description": "The handle’s value, as its `handles[].value`."
+                        },
+                        "url": {
+                          "type": "string",
+                          "description": "The handle’s address, as its `handles[].url`."
+                        },
+                        "verified": {
+                          "type": "boolean",
+                          "description": "As its `handles[].verified`."
+                        }
+                      },
+                      "required": [
+                        "start",
+                        "end",
+                        "text",
+                        "platform",
+                        "value",
+                        "url",
+                        "verified"
+                      ],
+                      "additionalProperties": {},
+                      "description": "One of the entry’s handles that its description names."
+                    },
+                    "description": "The entry’s own handles that `description` names, found by the same rule its page uses to link them: a listed social or messaging handle, not one the checker last found gone or renamed, named as a whole word with its platform named in the sentence (or written with `@` and listed on one platform only), outside links, headings and code, the first mention of each handle only. In ascending `start` order, never overlapping. `description` itself is unchanged: this is data beside it, for a client to link the text itself. Empty when it names none or there is no description. A body cached before this field was added may lack it until the entry next changes: read that as empty."
+                  },
                   "merged_into": {
                     "description": "Present when the key asked for named an entry that was merged into this one: this entry’s VHID.",
                     "type": "string",
@@ -678,7 +729,8 @@
                   "thumb_plate",
                   "image_rights",
                   "images",
-                  "handles"
+                  "handles",
+                  "description_mentions"
                 ],
                 "additionalProperties": {},
                 "description": "An entry: the same data its page shows, from the same code. Email addresses are masked. The text is CC0, except a description taken from Wikipedia (`description_license`)."
@@ -1089,7 +1141,6 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "pattern": "^(?!\\.{1,2}$)",
             "description": "VHID, short name or QID."
           },
           "limit": {
@@ -1313,16 +1364,7 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 255,
-              "allOf": [
-                {
-                  "type": "string",
-                  "pattern": "^(?!\\.{1,2}$)"
-                },
-                {
-                  "type": "string",
-                  "pattern": "^[^,]*$"
-                }
-              ]
+              "pattern": "^[^,]*$"
             },
             "description": "Each a VHID or a short name."
           }
@@ -1964,6 +2006,58 @@
                             "description": "One account or identifier of an entry, in the order the entry page shows them. A Wikidata item linked to the entry comes last, as platform `wikidata`."
                           }
                         },
+                        "description_mentions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "start": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "description": "Where the mention starts in `description`, in UTF-16 code units (a JavaScript string offset, entities and tags counted as written)."
+                              },
+                              "end": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991,
+                                "description": "Where it ends in `description`, exclusive, in the same units: `description.slice(start, end)` is `text`."
+                              },
+                              "text": {
+                                "type": "string",
+                                "description": "The mention as written in `description` (`@` and casing kept)."
+                              },
+                              "platform": {
+                                "type": "string",
+                                "description": "The handle’s platform id, as its `handles[].platform`."
+                              },
+                              "value": {
+                                "type": "string",
+                                "description": "The handle’s value, as its `handles[].value`."
+                              },
+                              "url": {
+                                "type": "string",
+                                "description": "The handle’s address, as its `handles[].url`."
+                              },
+                              "verified": {
+                                "type": "boolean",
+                                "description": "As its `handles[].verified`."
+                              }
+                            },
+                            "required": [
+                              "start",
+                              "end",
+                              "text",
+                              "platform",
+                              "value",
+                              "url",
+                              "verified"
+                            ],
+                            "additionalProperties": {},
+                            "description": "One of the entry’s handles that its description names."
+                          },
+                          "description": "The entry’s own handles that `description` names, found by the same rule its page uses to link them: a listed social or messaging handle, not one the checker last found gone or renamed, named as a whole word with its platform named in the sentence (or written with `@` and listed on one platform only), outside links, headings and code, the first mention of each handle only. In ascending `start` order, never overlapping. `description` itself is unchanged: this is data beside it, for a client to link the text itself. Empty when it names none or there is no description. A body cached before this field was added may lack it until the entry next changes: read that as empty."
+                        },
                         "merged_into": {
                           "description": "Present when the key asked for named an entry that was merged into this one: this entry’s VHID.",
                           "type": "string",
@@ -1993,7 +2087,8 @@
                         "thumb_plate",
                         "image_rights",
                         "images",
-                        "handles"
+                        "handles",
+                        "description_mentions"
                       ],
                       "additionalProperties": {},
                       "description": "Exactly what `GET /api/v1/entities/{key}` answers for this key."
@@ -2177,7 +2272,6 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "pattern": "^(?!\\.{1,2}$)",
             "description": "VHID, short name or QID."
           },
           "title": {
@@ -2411,7 +2505,6 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "pattern": "^(?!\\.{1,2}$)",
             "description": "VHID, short name or QID."
           },
           "add": {
@@ -2640,7 +2733,6 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 200,
-                  "pattern": "^(?!\\.{1,2}$)",
                   "description": "VHID, short name or QID."
                 },
                 "title": {
@@ -2963,7 +3055,6 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 200,
-                  "pattern": "^(?!\\.{1,2}$)",
                   "description": "VHID, short name or QID."
                 },
                 "title": {
@@ -3268,7 +3359,6 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "pattern": "^(?!\\.{1,2}$)",
             "description": "VHID, short name or QID."
           },
           "relinquish_fields": {
@@ -3465,7 +3555,6 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "pattern": "^(?!\\.{1,2}$)",
             "description": "VHID, short name or QID."
           },
           "media_id": {
@@ -3581,7 +3670,6 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "pattern": "^(?!\\.{1,2}$)",
             "description": "VHID, short name or QID."
           },
           "media_ids": {
@@ -3701,7 +3789,6 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "pattern": "^(?!\\.{1,2}$)",
             "description": "VHID, short name or QID."
           },
           "revision": {
@@ -3801,7 +3888,6 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "pattern": "^(?!\\.{1,2}$)",
             "description": "VHID, short name or QID."
           },
           "title": {
@@ -4507,7 +4593,6 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "pattern": "^(?!\\.{1,2}$)",
             "description": "VHID, short name or QID."
           },
           "reason": {
@@ -5117,7 +5202,7 @@
     {
       "name": "revoke_api_key",
       "title": "Revoke an API key",
-      "description": "Revoke an API key, yours or (with `sub`) another account’s; final. The dry run lists the keys. The real run needs confirm set to the key’s id.",
+      "description": "Revoke an API key, yours or (with `sub`, or `email`: a whole address) another account’s; final. The dry run lists the keys. The real run needs confirm set to the key’s id.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5130,8 +5215,11 @@
             "description": "Another account’s; default your own.",
             "type": "string",
             "minLength": 1,
-            "maxLength": 200,
-            "pattern": "^(?!\\.{1,2}$)"
+            "maxLength": 200
+          },
+          "email": {
+            "description": "In place of sub: the account’s whole email address, matched exactly in any case. Never repeated back, nor the account’s id.",
+            "type": "string"
           },
           "confirm": {
             "description": "With dry_run false: the dry run’s `confirm`.",
@@ -5218,7 +5306,6 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "pattern": "^(?!\\.{1,2}$)",
             "description": "VHID, short name or QID."
           },
           "qid": {
