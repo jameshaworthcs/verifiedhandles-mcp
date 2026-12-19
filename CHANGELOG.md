@@ -2,6 +2,18 @@
 
 The server gives its version in `serverInfo.version` when an agent connects. We only add within a major version; a change that would break a working client comes with a new one.
 
+## 1.112.0 · 17 December 2026
+
+- edit_my_application changes your own application while it is open: its name, subtitle, description, Wikidata item and handles, and your connection, criteria and note, each left as it is unless given (handles as a whole list, or added and removed). One waiting on your reply goes back to the reviewers. Send `expected_version` (list_my_submissions gives it) to be refused, as version_conflict, if it changed since you read it. The dry run shows the edit the site would make. Handles are held to their platform’s form when added, on applications and entries alike.
+
+## 1.111.0 · 17 December 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
+## 1.110.0 · 8 December 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
 ## 1.109.1 · 8 December 2026
 
 - Tool parameter schemas no longer emit a lookahead regex pattern on entry arguments, so MCP clients that validate JSON Schema with RE2 (such as Go-based clients) can connect cleanly. No tool’s name, accepted arguments or server-side validation changed.

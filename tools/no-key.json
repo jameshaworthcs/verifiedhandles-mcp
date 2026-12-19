@@ -154,7 +154,7 @@
                   },
                   "claimed": {
                     "type": "boolean",
-                    "description": "The person or organisation the entry is about has claimed it. Never who."
+                    "description": "The person or organisation the entry is about has claimed it, and the Claimed label shows: false while the claimant or staff hide it (the claim itself stands). Never who."
                   },
                   "rev": {
                     "type": "string",
@@ -877,7 +877,7 @@
                 },
                 "claimed": {
                   "type": "boolean",
-                  "description": "The person or organisation the entry is about has claimed it. Never who."
+                  "description": "The person or organisation the entry is about has claimed it, and the Claimed label shows: false while the claimant or staff hide it (the claim itself stands). Never who."
                 },
                 "entity_kind": {
                   "anyOf": [
@@ -1512,7 +1512,7 @@
                         },
                         "claimed": {
                           "type": "boolean",
-                          "description": "The person or organisation the entry is about has claimed it. Never who."
+                          "description": "The person or organisation the entry is about has claimed it, and the Claimed label shows: false while the claimant or staff hide it (the claim itself stands). Never who."
                         },
                         "rev": {
                           "type": "string",

@@ -154,7 +154,7 @@
                   },
                   "claimed": {
                     "type": "boolean",
-                    "description": "The person or organisation the entry is about has claimed it. Never who."
+                    "description": "The person or organisation the entry is about has claimed it, and the Claimed label shows: false while the claimant or staff hide it (the claim itself stands). Never who."
                   },
                   "rev": {
                     "type": "string",
@@ -877,7 +877,7 @@
                 },
                 "claimed": {
                   "type": "boolean",
-                  "description": "The person or organisation the entry is about has claimed it. Never who."
+                  "description": "The person or organisation the entry is about has claimed it, and the Claimed label shows: false while the claimant or staff hide it (the claim itself stands). Never who."
                 },
                 "entity_kind": {
                   "anyOf": [
@@ -1512,7 +1512,7 @@
                         },
                         "claimed": {
                           "type": "boolean",
-                          "description": "The person or organisation the entry is about has claimed it. Never who."
+                          "description": "The person or organisation the entry is about has claimed it, and the Claimed label shows: false while the claimant or staff hide it (the claim itself stands). Never who."
                         },
                         "rev": {
                           "type": "string",
@@ -5003,6 +5003,137 @@
               ],
               "additionalProperties": {}
             }
+          },
+          "application": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Send it as `expected_version` with an edit."
+              },
+              "case": {
+                "type": "object",
+                "properties": {
+                  "relationship": {
+                    "type": "string"
+                  },
+                  "criteria": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "note": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "relationship",
+                  "criteria",
+                  "note"
+                ],
+                "additionalProperties": {}
+              },
+              "may_edit": {
+                "type": "boolean",
+                "description": "You may edit it now (yours, open, and you may propose)."
+              },
+              "entry": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "vhid": {
+                        "type": "string"
+                      },
+                      "short": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "vhid",
+                      "short",
+                      "title"
+                    ],
+                    "additionalProperties": {}
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The entry it became, or was found live as."
+              },
+              "revisions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "applicant",
+                        "reviewer"
+                      ]
+                    },
+                    "by": {
+                      "type": "string",
+                      "description": "`you`, or the reviewer by name."
+                    },
+                    "summary": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "changed": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "role",
+                    "by",
+                    "summary",
+                    "changed",
+                    "created_at"
+                  ],
+                  "additionalProperties": {}
+                }
+              }
+            },
+            "required": [
+              "version",
+              "case",
+              "may_edit",
+              "entry",
+              "revisions"
+            ],
+            "additionalProperties": {}
           }
         },
         "required": [
@@ -5094,6 +5225,393 @@
         "title": "Retract my own submission",
         "readOnlyHint": false,
         "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "edit_my_application",
+      "title": "Edit my own application",
+      "description": "Change your own application while it is open: its proposal (name, subtitle, description, Wikidata item, handles) and/or your case (connection, criteria, note). Fields left out stay. One waiting on your reply goes back to the reviewers. The dry run shows the edit the site would make.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "application_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,18}$",
+            "description": "Application id (list_applications)."
+          },
+          "title": {
+            "description": "The entry’s name.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "subtitle": {
+            "description": "Its subtitle; null clears it.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "description": "Its description; null clears it.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "qid": {
+            "description": "Its Wikidata item; null clears it.",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[Qq][1-9][0-9]*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "handles": {
+            "description": "The whole list of handles, in order (not with add_handles / remove_handles).",
+            "maxItems": 25,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "platform_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "A platform id (platform_catalog)."
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300,
+                  "description": "The handle or link."
+                },
+                "display": {
+                  "description": "Its “Shown as” note (a reviewer’s), if any.",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "platform_id",
+                "value"
+              ]
+            }
+          },
+          "add_handles": {
+            "description": "Handles to add at the end (one already listed is left).",
+            "maxItems": 25,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "platform_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "A platform id (platform_catalog)."
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300,
+                  "description": "The handle or link."
+                },
+                "display": {
+                  "description": "Its “Shown as” note (a reviewer’s), if any.",
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "platform_id",
+                "value"
+              ]
+            }
+          },
+          "remove_handles": {
+            "description": "Handles to take off, by platform and value.",
+            "maxItems": 25,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "platform_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                }
+              },
+              "required": [
+                "platform_id",
+                "value"
+              ]
+            }
+          },
+          "relationship": {
+            "description": "How the applicant is connected to the subject.",
+            "type": "string",
+            "enum": [
+              "self",
+              "representative",
+              "third_party"
+            ]
+          },
+          "criteria": {
+            "description": "The eligibility criteria: each one given replaces that one; null clears one.",
+            "type": "object",
+            "properties": {
+              "wikipedia_url": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "impersonation": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "statement": {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      "links": {
+                        "maxItems": 5,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      }
+                    },
+                    "required": [
+                      "statement"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "verified_accounts": {
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "platform": {
+                      "type": "string",
+                      "enum": [
+                        "tiktok",
+                        "snapchat"
+                      ]
+                    },
+                    "handle": {
+                      "type": "string",
+                      "maxLength": 300
+                    }
+                  },
+                  "required": [
+                    "platform",
+                    "handle"
+                  ]
+                }
+              },
+              "associated_entry": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "vhid": {
+                        "type": "string",
+                        "pattern": "^[0-9]{11}$"
+                      },
+                      "relation": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    },
+                    "required": [
+                      "vhid",
+                      "relation"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "press": {
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 500
+                }
+              },
+              "registered": {
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "registry": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "identifier": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "url": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 500
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "registry",
+                    "identifier"
+                  ]
+                }
+              }
+            }
+          },
+          "note": {
+            "description": "The applicant’s note to the reviewer; null clears it.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary": {
+            "description": "What changed and why (the applicant and the reviewers see it).",
+            "type": "string",
+            "maxLength": 500
+          },
+          "expected_version": {
+            "description": "The application’s `version` as read (list_applications / list_my_submissions): refused as version_conflict when it has moved since.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "dry_run": {
+            "default": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "application_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "dry_run": {
+            "description": "true: a dry run, which wrote nothing. Absent from a real run.",
+            "type": "boolean"
+          },
+          "would_send": {
+            "description": "A dry run: the exact request the real run would send (`method`, `path`, any `headers` such as an Idempotency-Key, and its `body`, `form` or `query`), or the requests, in order."
+          },
+          "note": {
+            "description": "A dry run: what to do next to make the change, in words."
+          },
+          "confirm": {
+            "description": "A dry run of a change that needs it: the exact target to send back as `confirm` with dry_run: false.",
+            "type": "string"
+          },
+          "replayed": {
+            "description": "A real run with an idempotency_key already used for this change: the first call’s answer, given back; nothing was written now.",
+            "type": "boolean",
+            "const": true
+          },
+          "may_edit_live": {
+            "description": "A dry run of a live edit: whether this key’s account may edit this entry live.",
+            "type": "boolean"
+          },
+          "refused_because": {
+            "description": "A dry run the real run would be refused for: why, in words.",
+            "type": "string"
+          },
+          "result": {
+            "description": "A real run: the route’s own answer, where the tool adds facts of its own beside it."
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {},
+        "description": "A dry run (`dry_run: true`): what the change would be and the exact request it would send. A real run: what the route answered."
+      },
+      "annotations": {
+        "title": "Edit my own application",
+        "readOnlyHint": false,
+        "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false
       },
