@@ -788,16 +788,19 @@
           "query": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 100
+            "maxLength": 100,
+            "description": "A name or words from it, a QID or a VHID."
           },
           "limit": {
             "default": 20,
+            "description": "Most results to return.",
             "type": "integer",
             "minimum": 1,
             "maximum": 50
           },
           "offset": {
             "default": 0,
+            "description": "Results to skip, for the next page.",
             "type": "integer",
             "minimum": 0,
             "maximum": 10000
@@ -1145,12 +1148,14 @@
           },
           "limit": {
             "default": 50,
+            "description": "Most revisions to return.",
             "type": "integer",
             "minimum": 1,
             "maximum": 200
           },
           "offset": {
             "default": 0,
+            "description": "Revisions to skip, for the next page.",
             "type": "integer",
             "minimum": 0,
             "maximum": 10000

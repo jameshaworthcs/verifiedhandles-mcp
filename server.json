@@ -3,7 +3,23 @@
   "name": "org.verifiedhandles/verified-handles",
   "title": "Verified Handles",
   "description": "Look up people, organisations and things, and their official social media accounts and identifiers.",
-  "version": "1.112.0",
+  "version": "1.112.1",
+  "icons": [
+    {
+      "src": "https://verifiedhandles.org/static/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://verifiedhandles.org/static/vh-mark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
   "websiteUrl": "https://verifiedhandles.org/developers/mcp",
   "repository": {
     "url": "https://github.com/jameshaworthcs/verifiedhandles-mcp",

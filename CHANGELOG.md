@@ -2,6 +2,10 @@
 
 The server gives its version in `serverInfo.version` when an agent connects. We only add within a major version; a change that would break a working client comes with a new one.
 
+## 1.112.1 · 21 December 2026
+
+- Every argument of every tool now has a description in its input schema, and the MCP Registry listing has an icon. No tool, argument or answer changed.
+
 ## 1.112.0 · 17 December 2026
 
 - edit_my_application changes your own application while it is open: its name, subtitle, description, Wikidata item and handles, and your connection, criteria and note, each left as it is unless given (handles as a whole list, or added and removed). One waiting on your reply goes back to the reviewers. Send `expected_version` (list_my_submissions gives it) to be refused, as version_conflict, if it changed since you read it. The dry run shows the edit the site would make. Handles are held to their platform’s form when added, on applications and entries alike.

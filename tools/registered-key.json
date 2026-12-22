@@ -788,16 +788,19 @@
           "query": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 100
+            "maxLength": 100,
+            "description": "A name or words from it, a QID or a VHID."
           },
           "limit": {
             "default": 20,
+            "description": "Most results to return.",
             "type": "integer",
             "minimum": 1,
             "maximum": 50
           },
           "offset": {
             "default": 0,
+            "description": "Results to skip, for the next page.",
             "type": "integer",
             "minimum": 0,
             "maximum": 10000
@@ -1145,12 +1148,14 @@
           },
           "limit": {
             "default": 50,
+            "description": "Most revisions to return.",
             "type": "integer",
             "minimum": 1,
             "maximum": 200
           },
           "offset": {
             "default": 0,
+            "description": "Revisions to skip, for the next page.",
             "type": "integer",
             "minimum": 0,
             "maximum": 10000
@@ -2165,7 +2170,8 @@
           "query": {
             "type": "string",
             "minLength": 2,
-            "maxLength": 200
+            "maxLength": 200,
+            "description": "Words to look for, or an exact file name."
           }
         },
         "required": [
@@ -2275,11 +2281,13 @@
             "description": "VHID, short name or QID."
           },
           "title": {
+            "description": "The entry’s name.",
             "type": "string",
             "minLength": 1,
             "maxLength": 500
           },
           "subtitle": {
+            "description": "The line under the title; null clears it.",
             "anyOf": [
               {
                 "type": "string",
@@ -2291,6 +2299,7 @@
             ]
           },
           "description": {
+            "description": "HTML (sanitised); null clears it.",
             "anyOf": [
               {
                 "type": "string",
@@ -2427,6 +2436,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -2508,6 +2518,7 @@
             "description": "VHID, short name or QID."
           },
           "add": {
+            "description": "Handles to add, at the end of the list.",
             "maxItems": 50,
             "type": "array",
             "items": {
@@ -2648,6 +2659,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -2736,11 +2748,13 @@
                   "description": "VHID, short name or QID."
                 },
                 "title": {
+                  "description": "The entry’s name.",
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 500
                 },
                 "subtitle": {
+                  "description": "The line under the title; null clears it.",
                   "anyOf": [
                     {
                       "type": "string",
@@ -2752,6 +2766,7 @@
                   ]
                 },
                 "description": {
+                  "description": "HTML (sanitised); null clears it.",
                   "anyOf": [
                     {
                       "type": "string",
@@ -2861,6 +2876,7 @@
                   ]
                 },
                 "add_handles": {
+                  "description": "Handles to add, at the end of the list.",
                   "maxItems": 50,
                   "type": "array",
                   "items": {
@@ -2970,6 +2986,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -3058,11 +3075,13 @@
                   "description": "VHID, short name or QID."
                 },
                 "title": {
+                  "description": "The entry’s name.",
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 500
                 },
                 "subtitle": {
+                  "description": "The line under the title; null clears it.",
                   "anyOf": [
                     {
                       "type": "string",
@@ -3074,6 +3093,7 @@
                   ]
                 },
                 "description": {
+                  "description": "HTML (sanitised); null clears it.",
                   "anyOf": [
                     {
                       "type": "string",
@@ -3183,6 +3203,7 @@
                   ]
                 },
                 "add_handles": {
+                  "description": "Handles to add, at the end of the list.",
                   "maxItems": 50,
                   "type": "array",
                   "items": {
@@ -3281,6 +3302,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -3362,6 +3384,7 @@
             "description": "VHID, short name or QID."
           },
           "relinquish_fields": {
+            "description": "Fields to hand to the Wikidata sync.",
             "maxItems": 5,
             "type": "array",
             "items": {
@@ -3376,6 +3399,7 @@
             }
           },
           "takeover_fields": {
+            "description": "Fields to take back from the Wikidata sync.",
             "maxItems": 5,
             "type": "array",
             "items": {
@@ -3414,6 +3438,7 @@
             }
           },
           "takeover_handles": {
+            "description": "Handles to take back from the Wikidata sync.",
             "maxItems": 50,
             "type": "array",
             "items": {
@@ -3437,6 +3462,7 @@
             }
           },
           "release_held_handles": {
+            "description": "Held-back handles the sync may add back.",
             "maxItems": 50,
             "type": "array",
             "items": {
@@ -3477,6 +3503,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -3558,15 +3585,18 @@
             "description": "VHID, short name or QID."
           },
           "media_id": {
+            "description": "An image on the site, by id (media_catalog).",
             "type": "string",
             "pattern": "^[0-9]{1,18}$"
           },
           "commons_token": {
+            "description": "A hit’s `token` from search_commons_images.",
             "type": "string",
             "minLength": 1,
             "maxLength": 2000
           },
           "clear": {
+            "description": "true: take the lead image off.",
             "type": "boolean"
           },
           "link": {
@@ -3592,6 +3622,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -3678,7 +3709,8 @@
             "items": {
               "type": "string",
               "pattern": "^[0-9]{1,18}$"
-            }
+            },
+            "description": "The whole gallery, in order: image ids (media_catalog)."
           },
           "links": {
             "description": "media id → the address it links to; \"\" clears. Others keep theirs. Needs Link images.",
@@ -3710,6 +3742,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -3809,6 +3842,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -3891,11 +3925,13 @@
             "description": "VHID, short name or QID."
           },
           "title": {
+            "description": "The entry’s name.",
             "type": "string",
             "minLength": 1,
             "maxLength": 500
           },
           "subtitle": {
+            "description": "The line under the title; null clears it.",
             "anyOf": [
               {
                 "type": "string",
@@ -3907,6 +3943,7 @@
             ]
           },
           "description": {
+            "description": "HTML (sanitised); null clears it.",
             "anyOf": [
               {
                 "type": "string",
@@ -3918,6 +3955,7 @@
             ]
           },
           "short": {
+            "description": "The short name in the URL; null removes it.",
             "anyOf": [
               {
                 "type": "string",
@@ -4025,6 +4063,7 @@
             ]
           },
           "add_handles": {
+            "description": "Handles to add, at the end of the list.",
             "maxItems": 50,
             "type": "array",
             "items": {
@@ -4041,6 +4080,7 @@
                   "description": "The handle, e.g. \"nasa\"."
                 },
                 "display": {
+                  "description": "Text shown instead of the value.",
                   "type": "string",
                   "maxLength": 200
                 }
@@ -4364,6 +4404,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -4441,9 +4482,11 @@
           "title": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 500
+            "maxLength": 500,
+            "description": "The entry’s name."
           },
           "subtitle": {
+            "description": "The line under the title.",
             "type": "string",
             "maxLength": 500
           },
@@ -4458,6 +4501,7 @@
             "maxLength": 100
           },
           "handles": {
+            "description": "Its official accounts and identifiers, in order.",
             "maxItems": 50,
             "type": "array",
             "items": {
@@ -4474,6 +4518,7 @@
                   "description": "The handle, e.g. \"nasa\"."
                 },
                 "display": {
+                  "description": "Text shown instead of the value.",
                   "type": "string",
                   "maxLength": 200
                 }
@@ -4515,6 +4560,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -4620,6 +4666,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -4697,6 +4744,7 @@
         "properties": {
           "status": {
             "default": "all",
+            "description": "open: only those not decided yet.",
             "type": "string",
             "enum": [
               "open",
@@ -4705,6 +4753,7 @@
           },
           "page": {
             "default": 1,
+            "description": "Page, from 1.",
             "type": "integer",
             "minimum": 1,
             "maximum": 10000
@@ -5175,6 +5224,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -5382,12 +5432,14 @@
                 "platform_id": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 64
+                  "maxLength": 64,
+                  "description": "A platform id (platform_catalog)."
                 },
                 "value": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 300
+                  "maxLength": 300,
+                  "description": "The handle or link, as listed."
                 }
               },
               "required": [
@@ -5410,6 +5462,7 @@
             "type": "object",
             "properties": {
               "wikipedia_url": {
+                "description": "The subject’s Wikipedia article.",
                 "anyOf": [
                   {
                     "type": "string",
@@ -5421,15 +5474,18 @@
                 ]
               },
               "impersonation": {
+                "description": "The risk of impersonation.",
                 "anyOf": [
                   {
                     "type": "object",
                     "properties": {
                       "statement": {
                         "type": "string",
-                        "maxLength": 2000
+                        "maxLength": 2000,
+                        "description": "What the risk is."
                       },
                       "links": {
+                        "description": "Pages that show it.",
                         "maxItems": 5,
                         "type": "array",
                         "items": {
@@ -5448,6 +5504,7 @@
                 ]
               },
               "verified_accounts": {
+                "description": "Accounts the platform itself has verified: the whole list.",
                 "maxItems": 6,
                 "type": "array",
                 "items": {
@@ -5458,11 +5515,13 @@
                       "enum": [
                         "tiktok",
                         "snapchat"
-                      ]
+                      ],
+                      "description": "Where it is verified."
                     },
                     "handle": {
                       "type": "string",
-                      "maxLength": 300
+                      "maxLength": 300,
+                      "description": "The account."
                     }
                   },
                   "required": [
@@ -5472,17 +5531,20 @@
                 }
               },
               "associated_entry": {
+                "description": "An entry the subject is connected to.",
                 "anyOf": [
                   {
                     "type": "object",
                     "properties": {
                       "vhid": {
                         "type": "string",
-                        "pattern": "^[0-9]{11}$"
+                        "pattern": "^[0-9]{11}$",
+                        "description": "That entry’s VHID."
                       },
                       "relation": {
                         "type": "string",
-                        "maxLength": 200
+                        "maxLength": 200,
+                        "description": "How the subject is connected to it."
                       }
                     },
                     "required": [
@@ -5496,6 +5558,7 @@
                 ]
               },
               "press": {
+                "description": "Addresses of press coverage: the whole list.",
                 "maxItems": 10,
                 "type": "array",
                 "items": {
@@ -5504,6 +5567,7 @@
                 }
               },
               "registered": {
+                "description": "Official registrations: the whole list.",
                 "maxItems": 6,
                 "type": "array",
                 "items": {
@@ -5511,13 +5575,16 @@
                   "properties": {
                     "registry": {
                       "type": "string",
-                      "maxLength": 120
+                      "maxLength": 120,
+                      "description": "The register’s name."
                     },
                     "identifier": {
                       "type": "string",
-                      "maxLength": 120
+                      "maxLength": 120,
+                      "description": "The subject’s number or id in it."
                     },
                     "url": {
+                      "description": "Its page there.",
                       "anyOf": [
                         {
                           "type": "string",
@@ -5562,6 +5629,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -5649,6 +5717,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -5746,6 +5815,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
@@ -5860,6 +5930,7 @@
           },
           "dry_run": {
             "default": true,
+            "description": "true: write nothing, show the change.",
             "type": "boolean"
           }
         },
