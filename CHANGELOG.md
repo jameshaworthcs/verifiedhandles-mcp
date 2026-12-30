@@ -2,6 +2,54 @@
 
 The server gives its version in `serverInfo.version` when an agent connects. We only add within a major version; a change that would break a working client comes with a new one.
 
+## 1.118.0 · 28 December 2026
+
+- search_commons_images fails with `commons_unavailable` when Wikimedia Commons is down or busy. It answered an empty list before, which now only means that Commons found nothing.
+
+## 1.117.0 · 28 December 2026
+
+- propose_entry_deletion asks for an entry to be deleted, with a reason and, for a duplicate, the other entry. Reviewers may reject it; only an administrator can delete the entry.
+
+## 1.116.1 · 28 December 2026
+
+- find_by_handle reads a Google Scholar, Google Play or Google knowledge-panel link whatever other parameters it carries (one that names two accounts is refused), and finds more links: a Mastodon profile’s address its server confirmed, and a GitHub repository or a Substack an entry lists. `platform` and `value` then say what matched.
+
+## 1.116.0 · 28 December 2026
+
+- Accounts without entry creation rights may send five new entry requests in 24 hours across proposals and applications, with one open request per subject.
+
+## 1.115.3 · 26 December 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
+## 1.115.2 · 24 December 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
+## 1.115.1 · 24 December 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
+## 1.115.0 · 24 December 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
+## 1.114.1 · 24 December 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
+## 1.114.0 · 24 December 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
+## 1.113.1 · 23 December 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
+## 1.113.0 · 23 December 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
 ## 1.112.1 · 21 December 2026
 
 - Every argument of every tool now has a description in its input schema, and the MCP Registry listing has an icon. No tool, argument or answer changed.

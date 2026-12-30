@@ -1236,7 +1236,7 @@
                   "description": "When it was made."
                 },
                 "actor": {
-                  "description": "Who made it, as they chose to be named in public; null when they keep their name private.",
+                  "description": "Who made it, as they chose to be named in public; null when they keep their name private. The account behind a claim (granted, moved or revoked) is never named, whatever it chose.",
                   "type": [
                     "string",
                     "null"
@@ -2163,7 +2163,7 @@
     {
       "name": "search_commons_images",
       "title": "Search Wikimedia Commons",
-      "description": "Search Wikimedia Commons for an image for an entry; an exact file name finds that file first. Pass a hit’s `token` to set_entry_image as `commons_token`.",
+      "description": "Search Wikimedia Commons for an image for an entry; an exact file name finds that file first. An empty list means Commons found nothing; when Commons is down or busy the tool fails with `commons_unavailable`: try again later. Pass a hit’s `token` to set_entry_image as `commons_token`.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3812,6 +3812,116 @@
       }
     },
     {
+      "name": "propose_entry_deletion",
+      "title": "Propose deleting an entry",
+      "description": "Ask for an entry to be deleted. Reviewers read it and may reject it; only an administrator can delete the entry, which stays public until then. One open per account per entry. Not for a request from the person or organisation it is about: they email support@verifiedhandles.org. For one wrong detail use propose_entry_change or report_entry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entry": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "VHID, short name or QID."
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "wikidata_deleted",
+              "not_eligible",
+              "duplicate",
+              "terms",
+              "other"
+            ],
+            "description": "duplicate (with duplicate_of); not_eligible; wikidata_deleted: its item was deleted; terms: it breaks the terms of use; other (needs note)."
+          },
+          "note": {
+            "description": "What helps the reviewers check it; no private details.",
+            "type": "string",
+            "maxLength": 1000
+          },
+          "duplicate_of": {
+            "description": "With duplicate: the other entry, as a VHID, short name, QID or link.",
+            "type": "string",
+            "maxLength": 2048
+          },
+          "idempotency_key": {
+            "description": "Optional Idempotency-Key: the same key and change within 24 h replays the first result.",
+            "type": "string",
+            "pattern": "^[\\x20-\\x7E]{1,255}$"
+          },
+          "dry_run": {
+            "default": true,
+            "description": "true: write nothing, show the change.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "entry",
+          "reason"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "dry_run": {
+            "description": "true: a dry run, which wrote nothing. Absent from a real run.",
+            "type": "boolean"
+          },
+          "would_send": {
+            "description": "A dry run: the exact request the real run would send (`method`, `path`, any `headers` such as an Idempotency-Key, and its `body`, `form` or `query`), or the requests, in order."
+          },
+          "note": {
+            "description": "A dry run: what to do next to make the change, in words."
+          },
+          "confirm": {
+            "description": "A dry run of a change that needs it: the exact target to send back as `confirm` with dry_run: false.",
+            "type": "string"
+          },
+          "replayed": {
+            "description": "A real run with an idempotency_key already used for this change: the first call’s answer, given back; nothing was written now.",
+            "type": "boolean",
+            "const": true
+          },
+          "may_edit_live": {
+            "description": "A dry run of a live edit: whether this key’s account may edit this entry live.",
+            "type": "boolean"
+          },
+          "refused_because": {
+            "description": "A dry run the real run would be refused for: why, in words.",
+            "type": "string"
+          },
+          "result": {
+            "description": "A real run: the route’s own answer, where the tool adds facts of its own beside it."
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {},
+        "description": "A dry run (`dry_run: true`): what the change would be and the exact request it would send. A real run: what the route answered."
+      },
+      "annotations": {
+        "title": "Propose deleting an entry",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": [
+              "mcp"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "name": "propose_entry_revert",
       "title": "Propose putting an entry back to an earlier revision",
       "description": "Propose, for a reviewer, putting an entry back as it was at a revision (get_entry_history ref_id; not imported legacy ones). Holds only what differs from now.",
@@ -4827,7 +4937,8 @@
                     "correction",
                     "claim",
                     "report",
-                    "application"
+                    "application",
+                    "deletion"
                   ],
                   "description": "What was asked: a new entry, a change, a claim, a report or an application."
                 },
@@ -4933,7 +5044,8 @@
               "correction",
               "claim",
               "report",
-              "application"
+              "application",
+              "deletion"
             ],
             "description": "What was asked: a new entry, a change, a claim, a report or an application."
           },
@@ -5009,7 +5121,7 @@
               "type": "string"
             },
             "additionalProperties": {},
-            "description": "What it asks for, in its kind’s shape: for `correction`, `new_entity` and `application`, an `EditPayload` (the fields to set, and for a revert or an approval the server’s own); for `report`, `{reason, note?, media_id?, link?}`; for `claim`, `{method}`."
+            "description": "What it asks for, in its kind’s shape: for `correction`, `new_entity` and `application`, an `EditPayload` (the fields to set, and for a revert or an approval the server’s own); for `report`, `{reason, note?, media_id?, link?}`; for `claim`, `{method}`; for `deletion`, `{reason, note?, duplicate_of?}`."
           },
           "comments": {
             "type": "array",
@@ -5066,7 +5178,10 @@
                 "type": "object",
                 "properties": {
                   "relationship": {
-                    "type": "string"
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   },
                   "criteria": {
                     "type": "object",

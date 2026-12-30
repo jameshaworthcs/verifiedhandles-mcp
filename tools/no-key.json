@@ -1236,7 +1236,7 @@
                   "description": "When it was made."
                 },
                 "actor": {
-                  "description": "Who made it, as they chose to be named in public; null when they keep their name private.",
+                  "description": "Who made it, as they chose to be named in public; null when they keep their name private. The account behind a claim (granted, moved or revoked) is never named, whatever it chose.",
                   "type": [
                     "string",
                     "null"
