@@ -2,6 +2,10 @@
 
 The server gives its version in `serverInfo.version` when an agent connects. We only add within a major version; a change that would break a working client comes with a new one.
 
+## 1.120.0 · 31 December 2026
+
+- Changes to tools for site staff; nothing changes for public or registered keys.
+
 ## 1.119.0 · 30 December 2026
 
 - search_entries lists the same entries whatever `limit` you page by: `total` counts them all, and `next_offset` leads to the rest, near matches included. A small `limit` used to leave some out and say it was the whole answer.
