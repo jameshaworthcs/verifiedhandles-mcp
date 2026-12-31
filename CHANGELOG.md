@@ -2,6 +2,14 @@
 
 The server gives its version in `serverInfo.version` when an agent connects. We only add within a major version; a change that would break a working client comes with a new one.
 
+## 1.119.0 · 30 December 2026
+
+- search_entries lists the same entries whatever `limit` you page by: `total` counts them all, and `next_offset` leads to the rest, near matches included. A small `limit` used to leave some out and say it was the whole answer.
+- A refusal that passes says so. A tool’s error gives `retry_after`, the seconds to wait, whenever the site gave them, and reading a resource then fails as temporarily unavailable, with `retryable` and `retry_after`: it was reported as "not found", which now only means that there is no such entry.
+- A call may leave `arguments` out. An argument the tool does not have is still ignored, but the answer now names it (`ignored_arguments`).
+- get_entry_history answers `not_found` with the `entry` asked for, as get_entry does. The instructions with no key name get_entries too, and the guide says how rate limits are counted and how to retry.
+- Every tool’s description names only tools your role is listed. update_entry_fields and propose_entry_change say that they may read Wikipedia (`openWorldHint`), and propose_entry_revert and propose_from_wikidata that a repeat changes nothing (`idempotentHint`).
+
 ## 1.118.0 · 28 December 2026
 
 - search_commons_images fails with `commons_unavailable` when Wikimedia Commons is down or busy. It answered an empty list before, which now only means that Commons found nothing.

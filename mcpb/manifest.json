@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "verified-handles",
   "display_name": "Verified Handles",
-  "version": "1.118.0",
+  "version": "1.119.0",
   "description": "Look up people, organisations and things, and their official social media accounts and identifiers.",
   "long_description": "Connects Claude to the Verified Handles MCP server at https://verifiedhandles.org/mcp. With no API key it can look entries up, search them and read their history. With your key it can do what your account can do on the site; every change is a dry run until it is told otherwise. The full guide: https://verifiedhandles.org/developers/mcp",
   "author": {
@@ -76,7 +76,7 @@
     "api_key": {
       "type": "string",
       "title": "API key (optional)",
-      "description": "Your Verified Handles API key, to act as your account. Leave it empty to read with no key. Make one on the site: Console, then Account, then Manage API keys.",
+      "description": "Your Verified Handles API key, to act as your account. Leave it empty to read with no key. Make one at https://verifiedhandles.org/my/settings/api-keys.",
       "sensitive": true,
       "required": false
     }

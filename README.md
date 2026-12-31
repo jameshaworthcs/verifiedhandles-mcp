@@ -4,7 +4,7 @@
 
 This repository holds what you need to connect to it: the server itself runs at `https://verifiedhandles.org/mcp`, and its code is not here. The full guide, with every tool, is at https://verifiedhandles.org/developers/mcp.
 
-- **Version** 1.118.0: what changed is in [CHANGELOG.md](CHANGELOG.md).
+- **Version** 1.119.0: what changed is in [CHANGELOG.md](CHANGELOG.md).
 - **The tools**, as the server lists them: [with no key](tools/no-key.json) and [with a registered account’s key](tools/registered-key.json), each with its input and output schemas.
 - **A Claude Desktop extension** to install in one click: [mcpb/](mcpb/).
 - **The MCP Registry listing**: [server.json](server.json).
@@ -34,7 +34,7 @@ A key that is sent but wrong, revoked or expired is refused with `401`; it is ne
 
 ## Getting a key
 
-Any account can make a key: registered accounts and trusted editors may by default, and administrators hold every permission. (An administrator can take the permission away from an account.) Sign in, choose Console in the menu, then Account, then **Manage API keys**.
+Any account can make a key: registered accounts and trusted editors may by default, and administrators hold every permission. (An administrator can take the permission away from an account.) Sign in and open [Manage API keys](https://verifiedhandles.org/my/settings/api-keys) (My account, then Settings).
 
 - **The key is shown once**, when it is made, as `vhk_<prefix>_<secret>`. Keep it somewhere safe; if it leaks, revoke it on the same page and it stops working at once.
 - **A role ceiling** at or below your own role: the key never acts as more, and a role taken from you is taken from your keys too.
@@ -221,7 +221,7 @@ Add it as a custom connector (Settings, Connectors, Add custom connector), as fo
 
 ### claude.ai and other custom connectors
 
-On claude.ai (and Claude’s desktop and mobile apps), add a custom connector with the address `https://verifiedhandles.org/mcp`. Choose **No sign in**: with nothing more, it reads with no key. To use your key, add a request header `Authorization` with the value `Bearer vhk_<prefix>_<secret>`. The connector calls from Anthropic’s servers, not your computer, so it shares their addresses’ rate limit; a key is the way to be counted as yourself. To sign in instead of sending a key, use the address `https://verifiedhandles.org/mcp/account`: see [Connect with your account (OAuth)](https://verifiedhandles.org/developers/mcp#oauth).
+On claude.ai (and Claude’s desktop and mobile apps), add a custom connector with the address `https://verifiedhandles.org/mcp`. Choose **No sign in**: with nothing more, it reads with no key. To use your key, add a request header `Authorization` with the value `Bearer vhk_<prefix>_<secret>`. The connector calls from Anthropic’s servers, not your computer, so with no key it shares their addresses’ rate limit; with a key, your messages are counted as yours (what a tool reads still counts against the address: see [Rate limits](https://verifiedhandles.org/developers/mcp#mcp-rate-limits)). To sign in instead of sending a key, use the address `https://verifiedhandles.org/mcp/account`: see [Connect with your account (OAuth)](https://verifiedhandles.org/developers/mcp#oauth).
 
 ### Test the connection
 
@@ -265,7 +265,9 @@ The console offers an agent no tools, by design.
 
 ## Rate limits
 
-Messages with no key are limited to 60 a minute from one IP address, shared by everyone calling from it, as everyone using an agent hosted on someone else’s servers is (a claude.ai connector calls from Anthropic’s). With a key, or connected with your account, the limit is 120 a minute for each key, wherever its messages come from. Each tool call is also counted by the request it makes, as any request to the site is: a read in the JSON reads’ limit (120 a minute), a change in the limits on changes, per address, per account and per key. Past a limit, the answer is `429 Too Many Requests` with a `Retry-After` header: wait that many seconds, then go on.
+Messages with no key are limited to 60 a minute from one IP address, shared by everyone calling from it, as everyone using an agent hosted on someone else’s servers is (a claude.ai connector calls from Anthropic’s). With a key, or connected with your account, the limit is 120 a minute for each key, wherever its messages come from. Each tool call is also counted by the request it makes, as any request to the site is: a read in the JSON reads’ limit (120 a minute), a change in the limits on changes, per address, per account and per key. The reads’ limit is per IP address with a key or without: only an administrator’s key has a count of its own.
+
+Past the limit on messages, the answer is `429 Too Many Requests` with a `Retry-After` header. When it is the request a tool made that is refused, the tool answers with an error whose `status` is 429 (or 503, when the site is busy) and whose `retry_after` gives the seconds; reading a resource fails with the same number in its error’s `data`. Wait that long, then ask again: don’t retry in a loop. Reading several entries with get\_entries takes fewer messages than one at a time.
 
 ## The Claude Desktop extension
 
@@ -275,8 +277,8 @@ The built file, `verified-handles.mcpb`, is on the [releases page](https://githu
 
 ```sh
 cd mcpb
-npm install --omit=dev
-npx @anthropic-ai/mcpb pack
+npm ci --omit=dev --ignore-scripts
+npx -y @anthropic-ai/mcpb@2.1.2 pack
 ```
 
 ## About this repository

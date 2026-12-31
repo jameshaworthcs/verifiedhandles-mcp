@@ -15,7 +15,7 @@
           },
           "include_platforms": {
             "default": false,
-            "description": "Also list the platforms a handle can be on.",
+            "description": "With an account: also list the platforms a handle can be on (`editing.platforms`).",
             "type": "boolean"
           }
         },
@@ -781,7 +781,7 @@
     {
       "name": "search_entries",
       "title": "Search entries",
-      "description": "Find entries by name (words match titles, subtitles, descriptions), by Wikidata QID (the entries linked to it) or by VHID (it and the entries linking to it).",
+      "description": "Find entries by name (words match titles, subtitles, descriptions), by Wikidata QID (the entries linked to it) or by VHID (it and the entries linking to it). For the next page, pass next_offset as offset until it is null.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -800,7 +800,7 @@
           },
           "offset": {
             "default": 0,
-            "description": "Results to skip, for the next page.",
+            "description": "Results to skip: the last answer’s next_offset. Ignored for a QID or a VHID.",
             "type": "integer",
             "minimum": 0,
             "maximum": 10000
@@ -1136,7 +1136,7 @@
     {
       "name": "get_entry_history",
       "title": "Entry history",
-      "description": "An entry’s public edit history, newest first.",
+      "description": "An entry’s public edit history, newest first. `not_found`: no such public entry, or its history is hidden.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1155,7 +1155,7 @@
           },
           "offset": {
             "default": 0,
-            "description": "Revisions to skip, for the next page.",
+            "description": "Revisions to skip: the last answer’s next_offset.",
             "type": "integer",
             "minimum": 0,
             "maximum": 10000
